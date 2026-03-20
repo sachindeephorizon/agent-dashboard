@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import AuthCard from "../ui/AuthCard";
 import AuthHeader from "./AuthHeader";
 import InputField from "../ui/InputField";
@@ -12,6 +13,7 @@ import GoogleIcon from "../icons/GoogleIcon";
 import UserIcon from "../icons/UserIcon";
 
 export default function LoginForm() {
+  const router = useRouter();
   const [isLogin, setIsLogin] = useState(true);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -19,7 +21,7 @@ export default function LoginForm() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle login/signup logic here
+    router.push("/dashboard");
   };
 
   return (
