@@ -1,38 +1,10 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { SectionCard } from "@/components/ui/SectionCard";
 import { Video, Phone, MessageSquare, PhoneCall, AlertCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
-
-interface ActionButton {
-  label: string;
-  icon: React.ReactNode;
-  variant: "red" | "green" | "zinc" | "zinc-outline";
-  onClick?: () => void;
-}
-
-const actionButtons: ActionButton[] = [
-  {
-    label: "Video Call",
-    icon: <Video className="w-4 h-4" />,
-    variant: "red",
-  },
-  {
-    label: "Audio Call",
-    icon: <Phone className="w-4 h-4" />,
-    variant: "green",
-  },
-  {
-    label: "Send SMS",
-    icon: <MessageSquare className="w-4 h-4" />,
-    variant: "zinc",
-  },
-  {
-    label: "Emergency Contact",
-    icon: <PhoneCall className="w-4 h-4" />,
-    variant: "zinc-outline",
-  },
-];
+import { useEscalation } from "@/context/EscalationContext";
 
 const variantStyles = {
   red: "bg-red-600 hover:bg-red-700 text-white",
@@ -42,6 +14,21 @@ const variantStyles = {
 };
 
 export function AgentActions() {
+  const router = useRouter();
+  const { openEscalation } = useEscalation();
+
+  const actionButtons = [
+    { label: "Video Call", icon: <Video className="w-4 h-4" />, variant: "red" as const, onClick: () => router.push("/dashboard/video-call") },
+    { label: "Audio Call", icon: <Phone className="w-4 h-4" />, variant: "green" as const },
+    { label: "Send SMS", icon: <MessageSquare className="w-4 h-4" />, variant: "zinc" as const },
+    {
+      label: "Emergency Contact",
+      icon: <PhoneCall className="w-4 h-4" />,
+      variant: "zinc-outline" as const,
+      onClick: () => openEscalation("emergency-contact"),
+    },
+  ];
+
   return (
     <SectionCard title="Agent Actions">
       <div className="flex flex-wrap items-center gap-2 mb-4">
@@ -60,7 +47,10 @@ export function AgentActions() {
         ))}
       </div>
 
-      <button className="flex w-full items-center justify-center gap-2 rounded-lg bg-red-600 hover:bg-red-700 px-4 py-3 text-sm font-semibold text-white transition-colors">
+      <button
+        onClick={() => openEscalation(null)}
+        className="flex w-full items-center justify-center gap-2 rounded-lg bg-red-600 hover:bg-red-700 px-4 py-3 text-sm font-semibold text-white transition-colors"
+      >
         <AlertCircle className="w-4 h-4" />
         Escalate to Emergency Services
       </button>

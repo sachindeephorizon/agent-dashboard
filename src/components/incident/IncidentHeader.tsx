@@ -1,5 +1,8 @@
+"use client";
+
 import { BackButton } from "@/components/ui/BackButton";
 import { Badge } from "@/components/ui/badge";
+import { useEscalation } from "@/context/EscalationContext";
 
 interface IncidentHeaderProps {
   incidentId: string;
@@ -23,6 +26,8 @@ export function IncidentHeader({
   assignedTo,
   status,
 }: IncidentHeaderProps) {
+  const { openEscalation } = useEscalation();
+
   return (
     <div className="flex items-start justify-between gap-4 mb-6">
       <div>
@@ -36,7 +41,10 @@ export function IncidentHeader({
       </div>
       <div className="flex items-center gap-2 shrink-0">
         <Badge variant={statusVariant[status]}>{status}</Badge>
-        <button className="rounded-lg bg-red-600 hover:bg-red-700 px-4 py-1.5 text-xs font-semibold text-white transition-colors">
+        <button
+          onClick={() => openEscalation(null)}
+          className="rounded-lg bg-red-600 hover:bg-red-700 px-4 py-1.5 text-xs font-semibold text-white transition-colors"
+        >
           Escalate
         </button>
       </div>
