@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { X, Phone, Copy, Star, ShieldAlert, HeartPulse, Flame, UserRound, ChevronDown } from "lucide-react";
+import { X, Copy, Star, ShieldAlert, HeartPulse, Flame, UserRound, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { DialButton } from "@/components/ui/DialButton";
 
 export type EscalationCategory = "police" | "ambulance" | "fire" | "emergency-contact" | null;
 
@@ -215,9 +216,7 @@ export function EscalationModal({
                       </div>
                       <div className="flex items-center gap-3">
                         <span className="text-sm font-mono text-zinc-400">{contact.number}</span>
-                        <button className="flex items-center gap-1 rounded-md bg-emerald-500 hover:bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors">
-                          <Phone className="w-3 h-3" /> Dial
-                        </button>
+                        <DialButton number={contact.number} />
                       </div>
                     </div>
                   ))}

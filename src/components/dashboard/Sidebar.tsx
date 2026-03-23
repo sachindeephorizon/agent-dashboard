@@ -13,7 +13,10 @@ import {
   Users,
   Settings,
   NotebookPenIcon,
+  LogOut,
 } from "lucide-react";
+import { logoutRequest } from "@/api/auth";
+import { useRouter } from "next/navigation";
 
 interface SidebarItem {
   icon: React.ElementType;
@@ -32,6 +35,16 @@ const navItems: SidebarItem[] = [
 
 export function Sidebar() {
   const pathname = usePathname();
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    try {
+      await logoutRequest();
+    } catch {
+      // proceed even if the request fails
+    }
+    router.push("/");
+  };
 
   return (
     <aside className="group flex flex-col w-16 hover:w-48 bg-zinc-950 border-r border-zinc-800 py-4 gap-1 transition-all duration-300 overflow-hidden shrink-0">
@@ -64,6 +77,16 @@ export function Sidebar() {
       <div className="flex flex-col gap-1 px-3">
         <SidebarButton item={{ icon: Users, label: "Contacts" }} />
         <SidebarButton item={{ icon: Settings, label: "Settings" }} />
+        <button
+          onClick={handleLogout}
+          title="Logout"
+          className="relative flex items-center gap-3 h-10 rounded-lg px-2.5 transition-colors whitespace-nowrap text-zinc-500 hover:text-red-400 hover:bg-red-500/10"
+        >
+          <LogOut className="w-5 h-5 shrink-0" />
+          <span className="text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            Logout
+          </span>
+        </button>
       </div>
     </aside>
   );

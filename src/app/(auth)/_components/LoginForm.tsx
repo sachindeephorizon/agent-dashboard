@@ -2,15 +2,18 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import AuthCard from "../ui/AuthCard";
+import Link from "next/link";
+import AuthCard from "@/components/ui/AuthCard";
 import AuthHeader from "./AuthHeader";
-import InputField from "../ui/InputField";
-import PasswordField from "../ui/PasswordField";
-import Button from "../ui/Button";
-import Divider from "../ui/Divider";
-import SocialButton from "../ui/SocialButton";
-import GoogleIcon from "../icons/GoogleIcon";
-import UserIcon from "../icons/UserIcon";
+import InputField from "@/components/ui/InputField";
+import PasswordField from "@/components/ui/PasswordField";
+import Button from "@/components/ui/Button";
+import Divider from "@/components/ui/Divider";
+import SocialButton from "@/components/ui/SocialButton";
+import GoogleIcon from "@/components/icons/GoogleIcon";
+import UserIcon from "@/components/icons/UserIcon";
+import { loginWithEmailPassword } from "@/api/auth";
+import { AxiosError } from "axios";
 
 export default function LoginForm() {
   const router = useRouter();
@@ -18,10 +21,32 @@ export default function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    router.push("/dashboard");
+    if (!isLogin) return; // signup not wired yet
+
+    setError("");
+    setLoading(true);
+
+    try {
+      await loginWithEmailPassword({ email, password });
+      router.push("/dashboard");
+    } catch (err) {
+      if (err instanceof AxiosError) {
+        const message =
+          err.response?.data?.message ??
+          err.response?.data?.error ??
+          "Invalid email or password";
+        setError(typeof message === "string" ? message : "Login failed");
+      } else {
+        setError("Something went wrong. Please try again.");
+      }
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -35,6 +60,12 @@ export default function LoginForm() {
             : "Set up your new agent account"
         }
       />
+
+      {error && (
+        <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          {error}
+        </div>
+      )}
 
       <form onSubmit={handleSubmit} className="space-y-5">
         {!isLogin && (
@@ -75,17 +106,44 @@ export default function LoginForm() {
               />
               Remember me
             </label>
-            <button
-              type="button"
+            <Link
+              href="/forgot-password"
               className="font-medium text-blue-600 hover:text-blue-700"
             >
               Forgot password?
-            </button>
+            </Link>
           </div>
         )}
 
-        <Button type="submit" fullWidth>
-          {isLogin ? "Sign In" : "Create Account"}
+        <Button type="submit" fullWidth disabled={loading}>
+          {loading ? (
+            <span className="flex items-center justify-center gap-2">
+              <svg
+                className="h-4 w-4 animate-spin"
+                viewBox="0 0 24 24"
+                fill="none"
+              >
+                <circle
+                  className="opacity-25"
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  strokeWidth="4"
+                />
+                <path
+                  className="opacity-75"
+                  fill="currentColor"
+                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                />
+              </svg>
+              Signing in...
+            </span>
+          ) : isLogin ? (
+            "Sign In"
+          ) : (
+            "Create Account"
+          )}
         </Button>
       </form>
 
