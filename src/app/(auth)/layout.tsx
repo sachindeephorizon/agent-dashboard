@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { getCurrentUser } from "@/api/auth";
 
 export default function AuthLayout({
   children,
@@ -13,17 +12,12 @@ export default function AuthLayout({
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    getCurrentUser()
-      .then((user) => {
-        if (user) {
-          router.replace("/dashboard");
-        } else {
-          setReady(true);
-        }
-      })
-      .catch(() => {
-        setReady(true);
-      });
+    const isLoggedIn = localStorage.getItem("dummyAuth") === "true";
+    if (isLoggedIn) {
+      router.replace("/dashboard");
+    } else {
+      setReady(true);
+    }
   }, [router]);
 
   if (!ready) return null;

@@ -27,19 +27,13 @@ export default function LoginForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!isLogin) return; // signup not wired yet
-
     setError("");
     setLoading(true);
 
-    try {
-      await loginWithEmailPassword({ email, password });
-      router.push("/dashboard");
-    } catch (err) {
-      setError(getErrorMessage(err, "Invalid email or password"));
-    } finally {
-      setLoading(false);
-    }
+    // Dummy login — accept any credentials
+    await new Promise((r) => setTimeout(r, 500));
+    localStorage.setItem("dummyAuth", "true");
+    router.push("/dashboard");
   };
 
   return (
