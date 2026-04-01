@@ -41,3 +41,104 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #52525b;
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   MapLibre – pulsing marker & premium popup
+   ═══════════════════════════════════════════════════════════════ */
+
+/* wrapper keeps children centred */
+.llm-marker-wrapper {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* solid dot */
+.llm-marker-dot {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #3b82f6;
+  box-shadow: 0 0 10px 3px rgba(59, 130, 246, 0.5),
+              0 0 24px 6px rgba(59, 130, 246, 0.2);
+  border: 2.5px solid #fff;
+  z-index: 2;
+}
+.llm-marker-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #93c5fd, #3b82f6);
+}
+
+/* popup */
+.llm-popup .maplibregl-popup-content {
+  background: #18181b;
+  border: 1px solid #3f3f46;
+  border-radius: 10px;
+  padding: 0;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+.llm-popup .maplibregl-popup-tip {
+  border-top-color: #18181b;
+}
+.llm-popup-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  color: #e4e4e7;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+}
+.llm-popup-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  flex-shrink: 0;
+  animation: llm-popup-blink 1.5s ease-in-out infinite;
+}
+@keyframes llm-popup-blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+
+/* MapLibre controls – dark theme */
+.maplibregl-ctrl-group {
+  background: #27272a !important;
+  border: 1px solid #3f3f46 !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4) !important;
+}
+.maplibregl-ctrl-group button {
+  background: #27272a !important;
+  color: #d4d4d8 !important;
+  border-color: #3f3f46 !important;
+}
+.maplibregl-ctrl-group button:hover {
+  background: #3f3f46 !important;
+  color: #fff !important;
+}
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid #3f3f46 !important;
+}
+.maplibregl-ctrl-group button span {
+  filter: invert(0.85);
+}
+
+/* scale control */
+.maplibregl-ctrl-scale {
+  background: rgba(24, 24, 27, 0.8) !important;
+  color: #a1a1aa !important;
+  border-color: #52525b !important;
+  font-size: 10px !important;
+  border-radius: 4px !important;
+  padding: 1px 6px !important;
+}
