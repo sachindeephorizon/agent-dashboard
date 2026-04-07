@@ -35,21 +35,7 @@ const DARK_STYLE: maplibregl.StyleSpecification = {
   glyphs: "https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",
 };
 
-const MIN_DOT_DIST = 0.0001;
 
-function dedup(points: TrailPoint[]): TrailPoint[] {
-  if (points.length <= 1) return points;
-  const result: TrailPoint[] = [points[0]];
-  for (let i = 1; i < points.length; i++) {
-    const prev = result[result.length - 1];
-    const dx = points[i].lat - prev.lat;
-    const dy = points[i].lng - prev.lng;
-    if (Math.sqrt(dx * dx + dy * dy) >= MIN_DOT_DIST) {
-      result.push(points[i]);
-    }
-  }
-  return result;
-}
 
 export function SessionTrailMap({
   trail,
@@ -61,7 +47,7 @@ export function SessionTrailMap({
   useEffect(() => {
     if (!containerRef.current || trail.length === 0) return;
 
-    const unique = dedup(trail);
+    const unique =trail;
     const startCoord: [number, number] = [trail[0].lng, trail[0].lat];
     const endCoord: [number, number] = [trail[trail.length - 1].lng, trail[trail.length - 1].lat];
 
